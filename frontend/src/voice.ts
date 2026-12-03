@@ -20,6 +20,9 @@ export interface VoiceInput {
   restart(reason: string): void;
 }
 
+// Language the microphone listens for (BCP-47). German in, English out.
+export const LISTEN_LANG = "de-DE";
+
 const INTERIM_THROTTLE_MS = 200;
 const RETRY_MAX_MS = 30000;
 
@@ -229,7 +232,10 @@ export function createVoiceInput(
     const sr = new SR();
     sr.continuous = true;
     sr.interimResults = true;
-    sr.lang = "en-US";
+    // The user SPEAKS German; JARVIS still ANSWERS in English (see
+    // jarvis_home/CLAUDE.md, "Language"). Change this to "en-US" to talk to
+    // him in English instead.
+    sr.lang = LISTEN_LANG;
     const e: Engine = { sr, running: false, audio: false, startedAt: 0, stoppedAt: 0, retired: false };
 
     sr.onstart = () => {
