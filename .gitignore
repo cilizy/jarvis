@@ -31,7 +31,8 @@ frontend/.vite/
 .DS_Store
 .vscode/
 .idea/
-.claude/
+.claude/*
+!.claude/skills/
 .arch/
 
 context/
